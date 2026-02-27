@@ -1,8 +1,36 @@
-﻿#region Base Class: Ticket
+#region Part 01
+
+/*
+Q1:
+a) Composition
+b) Association
+c) Inheritance
+d) Aggregation
+e) Dependency
+*/
+
+/*
+Q2:
+a) Yes through inheritance only, not through object instance.
+b) protected internal: same assembly OR derived classes.
+   private protected: same assembly + derived classes only.
+c) sealed class: cannot be inherited.
+   sealed method: cannot be overridden.
+d) Yes, sealed class can be instantiated using new.
+*/
+
+#endregion
+
+
+#region Part 02
+
+#region Base Class: Ticket
 public class Ticket
 {
     private static int counter = 0;
+
     public string MovieName { get; set; }
+
     private decimal price;
     public int TicketId { get; }
 
@@ -112,7 +140,7 @@ public class Cinema
     public Cinema(string name)
     {
         CinemaName = name;
-        projector = new Projector(); // Composition (strong ownership)
+        projector = new Projector();
     }
 
     public void OpenCinema()
@@ -154,6 +182,9 @@ public class Cinema
     }
 }
 #endregion
+
+#endregion
+
 
 #region Main
 class Program
